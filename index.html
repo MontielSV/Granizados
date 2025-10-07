@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granizados IceFlow | Experiencia Digital 10 Estrellas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">🧊 IceFlow</h1>
+            <nav role="navigation" aria-label="Navegación principal">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">☰</button>
+                <ul id="main-menu" class="nav-links">
+                    <li><a href="#menu" class="nav-link-item">Menú</a></li>
+                    <li><a href="#features" class="nav-link-item">Ventajas</a></li>
+                    <li><a href="#about" class="nav-link-item">Nosotros</a></li>
+                    <li><a href="#contact" class="nav-link-item">Contacto</a></li>
+                    <li><button class="btn btn-cart" aria-label="Ver carrito de pedidos">
+                        🛒 Carrito (<span id="cart-count">0</span>)
+                    </button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero" 
+        data-image-url="https://www.xtrafondos.com/descargar.php?id=8459&resolucion=3840x2160">
+        <div class="container hero-content">
+            <h2 data-aos="fade-up">El Futuro de la Frescura</h2>
+            <p data-aos="fade-up" data-aos-delay="200">Granizados moleculares, con sabores que rompen el hielo y el calor.</p>
+            <a href="#menu" class="btn btn-primary" data-aos="fade-up" data-aos-delay="400">Ver Menú Ultra</a>
+        </div>
+    </section>
+
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2>¿Por Qué Elegir IceFlow?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Ingredientes Puros</h3>
+                    <p>Solo fruta fresca de temporada y hielo filtrado. 100% natural.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck-moving"></i>
+                    <h3>Entrega Fría</h3>
+                    <p>Garantizamos la textura perfecta. Si llega derretido, te lo reponemos.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Precios Justos</h3>
+                    <p>Calidad Premium al mejor precio de la ciudad. Compruébalo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="products-section">
+        <div class="container">
+            <h2>Nuestra Selección Estrella</h2>
+            <div class="grid-products">
+                <article class="product-card" data-sabor="fresa" data-precio="4.99">
+                    <div class="product-image-wrapper">
+                        <img src="" alt="Granizado de Fresa" class="product-img"
+                            data-image-url="https://www.californiastrawberries.com/wp-content/uploads/2020/09/Strawberry-Mezcal-Margarita-.png">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Tussi Fresa </h3>
+                        <p class="product-desc">El clásico del guetto. Textura inigualable.</p>
+                        <div class="product-actions">
+                            <span class="product-price">$8.000</span>
+                            <button class="btn btn-add-to-cart" aria-label="Añadir Fresa Glacial al carrito">
+                                Añadir
+                            </button>
+                            <button class="btn btn-quick-view" data-product-id="fresa">
+                                Ver Rápido
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-sabor="mango" data-precio="5.50">
+                    <div class="product-image-wrapper">
+                        <img src="" alt="Granizado de Mango" class="product-img"
+                            data-image-url="https://www.cocinadelirante.com/800x600/filters:format(webp):quality(75)/sites/default/files/images/2023/10/receta-de-margrita-de-mango.jpg">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Mango Universitario</h3>
+                        <p class="product-desc">Exótico y picante como los estudiantes. Una explosión de sabor tropical.</p>
+                        <div class="product-actions">
+                            <span class="product-price">$9.000</span>
+                            <button class="btn btn-add-to-cart" aria-label="Añadir Mango Chileno al carrito">
+                                Añadir
+                            </button>
+                            <button class="btn btn-quick-view" data-product-id="mango">
+                                Ver Rápido
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-sabor="cafe" data-precio="5.25">
+                    <div class="product-image-wrapper">
+                        <img src="" alt="Granizado de Café" class="product-img"
+                            data-image-url="https://cocteleriacreativa.com/sites/default/files/styles/cover/public/imagenes/documentos/147475621251daa751ae5fb0.77853447.jpg?itok=PtA6pjV5">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Corona Limon</h3>
+                        <p class="product-desc">Para los amantes de la cerveza. Refrescante, sencillo y la fija.</p>
+                        <div class="product-actions">
+                            <span class="product-price">$5.000</span>
+                            <button class="btn btn-add-to-cart" aria-label="Añadir Café Nitro al carrito">
+                                Añadir
+                            </button>
+                            <button class="btn btn-quick-view" data-product-id="cafe">
+                                Ver Rápido
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title-alt">¡Contáctanos Ahora!</h2>
+            <p class="section-subtitle">Déjanos tu mensaje y te responderemos en menos de 2 horas.</p>
+            <form id="contact-form" class="advanced-form">
+                <div class="form-group">
+                    <label for="name">Nombre Completo:</label>
+                    <input type="text" id="name" name="name" required aria-required="true" placeholder="Tu nombre">
+                    <span class="validation-feedback" id="name-feedback"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required aria-required="true" placeholder="ejemplo@correo.com">
+                    <span class="validation-feedback" id="email-feedback"></span>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensaje / Pedido Especial:</label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Dinos qué necesitas"></textarea>
+                </div>
+                <button type="submit" class="btn btn-form-submit">Enviar Consulta Segura</button>
+                <p id="form-status" class="status-message" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h4>IceFlow</h4>
+                    <p>El estándar de oro en granizados. Frescura garantizada.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#menu">Menú Completo</a></li>
+                        <li><a href="#features">Nuestras Ventajas</a></li>
+                        <li><a href="#contact">Localización</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Síguenos en:</h4>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2024 IceFlow. Diseño 10 Estrellas. </p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
+        <div class="modal-content">
+            <h3 id="modal-title">🛒 Resumen de tu Pedido</h3>
+            <div id="cart-items-list" class="cart-list">
+                <p class="empty-cart-msg">Tu carrito está vacío.</p>
+            </div>
+            <div class="cart-summary">
+                <p>Subtotal: <span id="cart-subtotal">$0.00</span></p>
+                <p>Impuestos (10%): <span id="cart-tax">$0.00</span></p>
+                <p class="cart-total-line">Total: <span id="cart-total">$0.00</span></p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-checkout">Finalizar Compra (Simulado)</button>
+                <button class="btn btn-close-modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="quick-view-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="quick-view-title" style="display: none;">
+        <div class="modal-content quick-view-content">
+            <button class="btn-close-modal-qv" aria-label="Cerrar vista rápida">X</button>
+            <div class="quick-view-body">
+                <div class="qv-left">
+                    <img id="qv-img" src="" alt="Producto en detalle" class="qv-img">
+                </div>
+                <div class="qv-right">
+                    <h3 id="quick-view-title" class="qv-title"></h3>
+                    <p id="qv-description" class="qv-description"></p>
+                    <p class="qv-ingredients">Ingredientes clave: <span id="qv-ingredients-list"></span></p>
+                    <div class="qv-price-area">
+                        Precio: <span id="qv-price" class="qv-price-tag"></span>
+                    </div>
+                    <button id="qv-add-to-cart" class="btn btn-primary btn-add-qv">
+                        Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

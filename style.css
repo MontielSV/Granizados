@@ -1,0 +1,511 @@
+/* ------------------------------------- */
+/* 1. Base y Variables */
+/* ------------------------------------- */
+:root {
+    --color-primary: #48CAE4; 
+    --color-secondary: #FF6B6B; 
+    --color-dark: #0077B6; 
+    --color-bg-light: #F0F8FF;
+    --color-text: #1a1a1a;
+    --font-primary: 'Inter', sans-serif;
+    --shadow-deep: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg-light);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ------------------------------------- */
+/* 2. Componentes Comunes */
+/* ------------------------------------- */
+
+section {
+    padding: 100px 0;
+    text-align: center;
+}
+
+h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--color-dark);
+    font-weight: 900;
+}
+.section-subtitle {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--color-secondary);
+    color: white;
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+}
+
+.btn-primary:hover {
+    background: #FF4757;
+    transform: translateY(-3px);
+}
+
+.btn-add-to-cart, .btn-quick-view {
+    background: var(--color-primary);
+    color: var(--color-dark);
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.btn-quick-view {
+    background: #ccc;
+}
+
+.btn-add-to-cart:hover {
+    background: #00B4D8;
+    color: white;
+}
+.btn-quick-view:hover {
+    background: #aaa;
+}
+
+
+/* ------------------------------------- */
+/* 3. Navegación (Navbar) */
+/* ------------------------------------- */
+.navbar {
+    background-color: var(--color-dark);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+.nav-links a, .btn-cart {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+.nav-links a:hover {
+    color: var(--color-secondary);
+}
+.btn-cart {
+    background: none;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 8px 15px;
+    border-radius: 25px;
+}
+.btn-cart:hover {
+    background: var(--color-primary);
+    color: white;
+}
+.menu-toggle { display: none; }
+
+/* ------------------------------------- */
+/* 4. Hero Section (Parallax) - CORREGIDO PARA FUNCIONAR CON JS */
+/* ------------------------------------- */
+.hero {
+    /* Fallback y propiedades de fondo */
+    background-color: var(--color-dark); /* Color de fallback si la imagen falla */
+    color: white;
+    padding: 200px 0;
+    background-attachment: fixed; 
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    /* La propiedad background-image es establecida por script.js */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.hero h2 {
+    font-size: 5rem;
+    margin-bottom: 25px;
+    color: white;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+/* ------------------------------------- */
+/* 5. Features (Ventajas) */
+/* ------------------------------------- */
+.features-section {
+    background: white;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+.feature-card {
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-deep);
+    border-top: 5px solid var(--color-secondary);
+    transition: transform 0.3s ease;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+.feature-card i {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+.feature-card h3 {
+    font-size: 1.5rem;
+    color: var(--color-dark);
+    margin-bottom: 10px;
+}
+
+/* ------------------------------------- */
+/* 6. Productos (Menú) */
+/* ------------------------------------- */
+.products-section {
+    background: linear-gradient(180deg, var(--color-bg-light) 0%, white 100%);
+}
+.grid-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+/* Tarjetas de Producto con Estilo Sofisticado */
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-deep);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    text-align: left;
+}
+.product-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+.product-image-wrapper {
+    height: 250px;
+    overflow: hidden;
+}
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.product-card:hover .product-img {
+    transform: scale(1.1);
+}
+.product-content {
+    padding: 25px;
+}
+.product-title {
+    color: var(--color-secondary);
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+.product-desc {
+    color: #555;
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+.product-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed #eee;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+.product-price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color-dark);
+}
+
+/* ------------------------------------- */
+/* 7. Contacto y Formularios */
+/* ------------------------------------- */
+.contact-section {
+    background: var(--color-dark);
+    color: white;
+}
+.contact-section h2, .section-subtitle {
+    color: white;
+}
+.section-title-alt::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--color-primary);
+    margin: 10px auto 0;
+}
+
+.advanced-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px); 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-deep);
+    text-align: left;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.advanced-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+.advanced-form input,
+.advanced-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.9);
+    transition: border-color 0.3s;
+}
+.validation-feedback {
+    color: var(--color-secondary);
+}
+.btn-form-submit {
+    width: 100%;
+    background: var(--color-secondary);
+    color: white;
+}
+.btn-form-submit:hover {
+    background: #FF4757;
+}
+
+/* ------------------------------------- */
+/* 8. Footer Premium */
+/* ------------------------------------- */
+footer {
+    background: #101010;
+    color: white;
+    padding: 50px 0 20px;
+}
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    margin-bottom: 40px;
+}
+.footer-info h4 { color: var(--color-primary); }
+.footer-links h4 { color: var(--color-secondary); }
+.footer-social h4 { color: white; }
+.footer-grid h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+.footer-links ul { list-style: none; }
+.footer-links a { color: #aaa; text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--color-primary); }
+.footer-social a {
+    color: white;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+.footer-social a:hover {
+    color: var(--color-secondary);
+}
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ------------------------------------- */
+/* 9. Modales (Carrito y Quick View) */
+/* ------------------------------------- */
+.modal {
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px); 
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 90%;
+    box-shadow: var(--shadow-deep);
+    animation: slideDown 0.4s;
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-100px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Quick View Modal Específico */
+.quick-view-content {
+    max-width: 900px;
+}
+.quick-view-body {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+.qv-left {
+    flex: 1;
+}
+.qv-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    max-height: 400px;
+    object-fit: cover;
+}
+.qv-right {
+    flex: 1;
+    text-align: left;
+}
+.qv-title {
+    font-size: 2.5rem;
+    color: var(--color-dark);
+    margin-bottom: 10px;
+}
+.qv-description {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+.qv-ingredients {
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: 20px;
+}
+.qv-price-area {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed #eee;
+}
+.qv-price-tag {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--color-dark);
+}
+.btn-add-qv {
+    width: 100%;
+}
+.btn-close-modal-qv {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #555;
+}
+
+/* ------------------------------------- */
+/* 10. Responsividad (Móvil) */
+/* ------------------------------------- */
+@media (max-width: 992px) {
+    .nav-links { gap: 15px; }
+    .hero h2 { font-size: 4rem; }
+    h2 { font-size: 2.5rem; }
+    .quick-view-body { flex-direction: column; }
+    .qv-right { text-align: center; }
+}
+
+@media (max-width: 768px) {
+    .hero { padding: 150px 0; background-attachment: scroll; }
+    .hero h2 { font-size: 3rem; }
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        background: var(--color-dark);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+    }
+    .nav-links.active { display: flex; }
+    .nav-links li { margin: 5px 0; }
+    .nav-links a, .btn-cart { width: 90%; text-align: center; padding: 10px 0; }
+    .footer-grid { flex-direction: column; text-align: center; gap: 30px; }
+}
